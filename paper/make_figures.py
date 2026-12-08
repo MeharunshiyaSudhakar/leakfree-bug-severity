@@ -44,11 +44,11 @@ axs[1].legend(loc="lower left",fontsize=7,title="Linear SVM",title_fontsize=7)
 fig.text(0.5,-0.05,"Arrows go from raw decisions (open circle) to validation-calibrated thresholds (filled circle).",ha="center",fontsize=7,color="#555")
 fig.tight_layout();save(fig,"fig2_calibration")
 # Fig 3 transformers vs linear
-tr={"MSR 2013":{"proposed":[.5396,.5319,.5495],"nominal_sev":[.5453,.5361,.5322],"single_sev":[.5287,.5165,.5270],"oUc":.5438,"nUr":.5125},
-    "BugsRepo":{"proposed":[.6225,.6211,.6242],"nominal_sev":[.6280,.6274,.6275],"single_sev":[.6361,.6380,.6317],"oUc":.6272,"nUr":.5912}}
+tr={"MSR 2013":{"joint_ord":[.5396,.5319,.5495],"nominal_sev":[.5453,.5361,.5322],"single_sev":[.5287,.5165,.5270],"oUc":.5438,"nUr":.5125},
+    "BugsRepo":{"joint_ord":[.6225,.6211,.6242],"nominal_sev":[.6280,.6274,.6275],"single_sev":[.6361,.6380,.6317],"oUc":.6272,"nUr":.5912}}
 fig,axs=plt.subplots(1,2,figsize=(W,2.5))
 for ax,(t,d) in zip(axs,tr.items()):
-    names=["proposed","nominal_sev","single_sev"]
+    names=["joint_ord","nominal_sev","single_sev"]
     for i,n in enumerate(names):
         v=d[n]; ax.plot(v,[i]*3,"o",ms=6,color=BLUE,mec="white",mew=0.8,alpha=0.95)
         ax.plot([np.mean(v)]*2,[i-0.22,i+0.22],color="#222",lw=1.4)
