@@ -1,0 +1,6 @@
+A vs B,Macro-F1,QWK,MAE
+ordinal-unbal-cal vs nominal-unbal-raw,mean diff +0.050; A better in 8/8; Wilcoxon p=0.008,mean diff +0.060; A better in 8/8; Wilcoxon p=0.008,mean diff +0.023; A better in 1/8; Wilcoxon p=0.016
+ordinal-bal-cal vs nominal-unbal-raw,mean diff +0.052; A better in 8/8; Wilcoxon p=0.008,mean diff +0.065; A better in 7/8; Wilcoxon p=0.016,mean diff +0.030; A better in 1/8; Wilcoxon p=0.016
+nominal-unbal-cal vs nominal-unbal-raw,mean diff +0.039; A better in 8/8; Wilcoxon p=0.008,mean diff +0.022; A better in 5/8; Wilcoxon p=0.195,mean diff +0.025; A better in 1/8; Wilcoxon p=0.016
+ordinal-unbal-cal vs nominal-unbal-cal,mean diff +0.011; A better in 6/8; Wilcoxon p=0.078,mean diff +0.039; A better in 7/8; Wilcoxon p=0.023,mean diff -0.002; A better in 3/8; Wilcoxon p=0.844
+ordinal-unbal-raw vs nominal-unbal-raw,mean diff -0.002; A better in 1/8; Wilcoxon p=0.195,mean diff -0.003; A better in 1/8; Wilcoxon p=0.195,mean diff -0.002; A better in 5/8; Wilcoxon p=0.250
