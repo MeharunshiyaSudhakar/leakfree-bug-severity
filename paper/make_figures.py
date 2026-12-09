@@ -14,7 +14,7 @@ def save(fig,name):
 # Fig 1 split inflation
 models=["nUr","nUc","oUc","nbc"]
 data={"BugsRepo (complete, 2021-2024)":([0.665,0.690,0.695,0.691],[0.591,0.622,0.627,0.624]),
-      "MSR 2013 (Eclipse + Mozilla titles)":([0.470,0.530,0.541,0.535],[0.513,0.537,0.542,0.539])}
+      "MSR 2013 (Eclipse + Mozilla titles)":([0.470,0.530,0.541,0.535],[0.513,0.537,0.544,0.539])}
 fig,axs=plt.subplots(1,2,figsize=(W,2.6),sharey=True)
 x=np.arange(4);w=0.36
 for ax,(t,(r,tm)) in zip(axs,data.items()):

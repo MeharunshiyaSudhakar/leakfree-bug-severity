@@ -13,7 +13,7 @@ Dear Editors,
 
 We submit the manuscript **"Leak-Free Evaluation of Ordinal Bug Severity Prediction: Random Splits, Uncalibrated Baselines and the Limited Gains of Transformers"** for consideration as a research article in *Empirical Software Engineering*.
 
-Published bug-severity predictors often report accuracies above 90%. Most of these figures come from random train–test splits, accuracy on imbalanced data, untuned baselines and nominal treatment of an ordered label. Our study measures how much each of these choices changes the conclusions. It uses two public datasets ten years apart: 210,116 Eclipse and Mozilla reports (MSR 2013), and a complete set of 71,607 Mozilla reports from 2021 to 2024, which we rebuilt from BugsRepo by fetching each description from Bugzilla.
+Published bug-severity predictors often report accuracies above 90%. Most of these figures come from random train–test splits, accuracy on imbalanced data, untuned baselines and nominal treatment of an ordered label. Our study measures how much each of these choices changes the conclusions. It uses two public datasets from different periods: 210,116 Eclipse and Mozilla reports filed up to 2012 (MSR 2013), and a complete set of 71,607 Mozilla reports from 2021 to 2024, which we rebuilt from BugsRepo by fetching each description from Bugzilla.
 
 The main findings are:
 
