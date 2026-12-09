@@ -34,3 +34,29 @@ def restyle(path, size=10):
     d.save(path)
 if __name__=="__main__":
     for p in sys.argv[1:]: restyle(p)
+
+def fix_tables(path):
+    """Keep each table on one page where possible, repeat header rows, never split a row."""
+    from docx.oxml import OxmlElement
+    d=Document(path)
+    body=d.element.body
+    for t in d.tables:
+        rows=t.rows
+        for i,row in enumerate(rows):
+            trPr=row._tr.get_or_add_trPr()
+            if trPr.find(qn('w:cantSplit')) is None:
+                trPr.append(OxmlElement('w:cantSplit'))
+            if i==0 and trPr.find(qn('w:tblHeader')) is None:
+                trPr.append(OxmlElement('w:tblHeader'))
+            if i < len(rows)-1:
+                for c in row.cells:
+                    for p in c.paragraphs:
+                        p.paragraph_format.keep_with_next=True
+        # caption paragraph just before the table keeps with it
+        prev=t._tbl.getprevious()
+        while prev is not None and prev.tag!=qn('w:p'):
+            prev=prev.getprevious()
+        if prev is not None:
+            from docx.text.paragraph import Paragraph
+            Paragraph(prev,None).paragraph_format.keep_with_next=True
+    d.save(path)

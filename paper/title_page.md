@@ -20,7 +20,7 @@ E-mail addresses: Meharunshiya S, meharunshiyas26@gmail.com; Mohamed Abyaz M, ab
 
 **Consent for publication** Not applicable.
 
-**Data availability** The code, the results of every run, and the scripts that rebuild the deduplicated splits and the complete 71,607-report BugsRepo text set are available at https://github.com/MeharunshiyaSudhakar/leakfree-bug-severity. The fetched BugsRepo descriptions, all model predictions and the run logs will be archived on Zenodo with a DOI on acceptance. The MSR 2013 dataset and the BugsRepo metadata are publicly available from their original sources.
+**Data availability** The code, the results of every run, and the scripts that rebuild the deduplicated splits and the complete 71,607-report BugsRepo text set are available at https://github.com/MeharunshiyaSudhakar/leakfree-bug-severity. The fetched BugsRepo descriptions, all model predictions and the run logs will be deposited on Zenodo upon acceptance (DOI: 10.5281/zenodo.XXXXXXX, to be assigned upon acceptance). The MSR 2013 dataset and the BugsRepo metadata are publicly available from their original sources.
 
 **Code availability** All code is available in the same repository.
 

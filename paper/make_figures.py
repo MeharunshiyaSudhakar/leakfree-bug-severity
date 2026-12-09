@@ -41,7 +41,7 @@ for ax,(t,d) in zip(axs,cal.items()):
     ax.set_title(t,fontsize=8.5,loc="left");ax.set_xlabel("Macro-F1");ax.margins(0.12)
 axs[0].set_ylabel("QWK")
 axs[1].legend(loc="lower left",fontsize=7,title="Linear SVM",title_fontsize=7)
-fig.text(0.5,-0.05,"Arrows go from raw decisions (open circle) to validation-calibrated thresholds (filled circle).",ha="center",fontsize=7,color="#555")
+fig.text(0.5,-0.05,"Arrows go from raw decisions (open circle) after threshold calibration (filled circle).",ha="center",fontsize=7,color="#555")
 fig.tight_layout();save(fig,"fig2_calibration")
 # Fig 3 transformers vs linear
 tr={"MSR 2013":{"joint_ord":[.5396,.5319,.5495],"nominal_sev":[.5453,.5361,.5322],"single_sev":[.5287,.5165,.5270],"oUc":.5438,"nUr":.5125},

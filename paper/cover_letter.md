@@ -18,11 +18,11 @@ Published bug-severity predictors often report accuracies above 90%. Most of the
 The main findings are:
 
 - A random split overstates Macro-F1 by about 0.07 on recent Mozilla data. This is more than any modelling choice we tested.
-- Calibrating decision thresholds on validation data adds 0.02 to 0.04 Macro-F1 to a simple TF-IDF linear model.
+- Threshold calibration (tuning decision thresholds on validation data) adds 0.02 to 0.04 Macro-F1 to a simple TF-IDF linear model.
 - Ordinal models improve agreement with the severity order (quadratic weighted kappa) across held-out products, but not Macro-F1.
 - Fine-tuned DistilRoBERTa models are at best level with a calibrated linear model; they look better only against an uncalibrated baseline.
 
-We believe the paper fits *Empirical Software Engineering* because it is a reproducible empirical study of evaluation practice. It follows a leak-free protocol with deduplication before splitting, temporal, rolling-origin and leave-one-product-out tests, and paired significance tests on identical test rows. All code and results are available in a public repository, and the data will be archived on Zenodo.
+We believe the paper fits *Empirical Software Engineering* because it is a reproducible empirical study of evaluation practice. It follows a leak-free protocol with deduplication before splitting, temporal, rolling-origin and leave-one-product-out tests, and paired significance tests on identical test rows. All code and results are available in a public repository, and the data will be deposited on Zenodo upon acceptance.
 
 This manuscript is original, has not been published elsewhere and is not under consideration by any other journal. All authors have approved the manuscript and agree with its submission. The authors declare no competing interests. The use of an AI assistant in preparing the code and text is described in Section 3.5.
 
