@@ -26,7 +26,7 @@ for ax,(t,(r,tm)) in zip(axs,data.items()):
 axs[0].set_ylabel("Macro-F1 (test)")
 h,l=axs[0].get_legend_handles_labels();fig.legend(h,l,loc="upper center",ncol=2,fontsize=7.5,bbox_to_anchor=(0.5,1.08))
 fig.text(0.5,-0.04,"Numbers above bars: random minus temporal Macro-F1. Random = mean of 3 seeds.",ha="center",fontsize=7,color="#555")
-save(fig,"fig1_split_inflation")
+save(fig,"fig2_split_inflation")
 # Fig 2 calibration arrows on F1-QWK plane
 cal={"MSR 2013":{"nominal, unweighted":((.513,.463),(.537,.423)),"nominal, balanced":((.532,.437),(.539,.440)),
                  "ordinal, unweighted":((.513,.467),(.544,.454)),"ordinal, balanced":((.474,.343),(.539,.444))},
@@ -42,7 +42,7 @@ for ax,(t,d) in zip(axs,cal.items()):
 axs[0].set_ylabel("QWK")
 axs[1].legend(loc="lower left",fontsize=7,title="Linear SVM",title_fontsize=7)
 fig.text(0.5,-0.05,"Arrows go from raw decisions (open circle) after threshold calibration (filled circle).",ha="center",fontsize=7,color="#555")
-fig.tight_layout();save(fig,"fig2_calibration")
+fig.tight_layout();save(fig,"fig3_calibration")
 # Fig 3 transformers vs linear
 tr={"MSR 2013":{"joint_ord":[.5396,.5319,.5495],"nominal_sev":[.5453,.5361,.5322],"single_sev":[.5287,.5165,.5270],"oUc":.5438,"nUr":.5125},
     "BugsRepo":{"joint_ord":[.6225,.6211,.6242],"nominal_sev":[.6280,.6274,.6275],"single_sev":[.6361,.6380,.6317],"oUc":.6272,"nUr":.5912}}
@@ -58,4 +58,4 @@ for ax,(t,d) in zip(axs,tr.items()):
     ax.set_yticks(range(3),names);ax.set_ylim(-0.6,3.3);ax.set_title(t,fontsize=8.5,loc="left",pad=14)
     ax.set_xlabel("Macro-F1 (test)");ax.grid(axis="y",visible=False)
 fig.text(0.5,-0.05,"Dots: DistilRoBERTa seeds 0-2; black tick: mean of seeds.",ha="center",fontsize=7,color="#555")
-fig.tight_layout();save(fig,"fig3_transformers")
+fig.tight_layout();save(fig,"fig4_transformers")
