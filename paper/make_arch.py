@@ -1,43 +1,38 @@
-# Plain black-and-white architecture diagram (Word-shape style): white boxes, black outlines, serif text.
+# Fig. 1: LeakFree-Sev architecture. Plain black-and-white, solid boxes only (Word-shape style).
 import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 from matplotlib.patches import Rectangle, FancyArrowPatch
-plt.rcParams.update({"font.family":"Liberation Serif","font.size":8.5})
-W,H=150/25.4,168/25.4
-fig=plt.figure(figsize=(W,H)); ax=fig.add_axes([0,0,1,1]); ax.set_xlim(0,100); ax.set_ylim(0,112); ax.axis("off")
-def box(x,y,w,h,text,bold=False,lw=0.9,dashed=False):
-    ax.add_patch(Rectangle((x,y),w,h,fc="white",ec="black",lw=lw,ls=(0,(4,2)) if dashed else "-"))
-    ax.text(x+w/2,y+h/2,text,ha="center",va="center",fontsize=8.5,linespacing=1.3,weight="bold" if bold else "normal")
-    return (x,y,w,h)
-def arrow(p,q):
-    ax.add_patch(FancyArrowPatch(p,q,arrowstyle="-|>",mutation_scale=9,color="black",lw=0.9,shrinkA=0,shrinkB=0))
-def bot(b): x,y,w,h=b; return (x+w/2,y)
-def top(b): x,y,w,h=b; return (x+w/2,y+h)
-# row 1: data sources
-d1=box(6,98,40,11,"MSR 2013 dataset\n210,116 Eclipse and Mozilla report titles\n(filed up to 2012)")
-d2=box(54,98,40,11,"BugsRepo metadata + Bugzilla REST API\n71,607 Mozilla reports with descriptions\n(2021–2024)")
-# row 2: preparation
-p=box(18,82,64,10,"Pre-processing\nseverity mapped to low < medium < high;\ntext normalised; exact duplicates removed before any split")
-arrow(bot(d1),(top(p)[0]-12,top(p)[1])); arrow(bot(d2),(top(p)[0]+12,top(p)[1]))
-# row 3: splitting, with dashed side boxes for the extra splits
-s=box(31,62,38,14,"Leak-free splitting\ntemporal split 70 / 10 / 20\nby filing time; leakage\nassertions (no shared text,\nno future report in training)")
-arrow(bot(p),top(s))
-r=box(1,63,25,12,"Robustness splits\n(linear models)\nrolling origin (4);\nleave-one-product-out (8)",dashed=True)
-c=box(74,63,25,12,"RQ1 contrast\n(linear models)\nrandom split with and\nwithout duplicates (3 seeds)",dashed=True)
-ax.plot([s[0],r[0]+r[2]],[69,69],color="black",lw=0.9,ls=(0,(4,2)))
-ax.plot([s[0]+s[2],c[0]],[69,69],color="black",lw=0.9,ls=(0,(4,2)))
-# row 4: models
-m1=box(3,36,44,13,"Linear models\nTF-IDF + linear SVM;\nnominal or ordinal, \u00b1 class weights")
-m2=box(53,36,44,13,"Transformer models\nDistilRoBERTa: joint_ord,\nnominal_sev, single_sev")
-arrow((s[0]+8,s[1]),top(m1)); arrow((s[0]+s[2]-8,s[1]),top(m2))
-ax.text(50,55.5,"training set",ha="center",va="center",fontsize=7.5,style="italic")
-# row 5: calibration
-k=box(18,19,64,9,"Threshold calibration\ncut-points tuned on the validation set")
-arrow(bot(m1),(k[0]+12,k[1]+k[3])); arrow(bot(m2),(k[0]+k[2]-12,k[1]+k[3]))
-# row 6: evaluation
-e=box(6,2,88,11,"Evaluation on the test set (scored once)\nMacro-F1, QWK, MAE, per-class recall; paired bootstrap, Wilcoxon, Holm → RQ1–RQ4")
-arrow(bot(k),top(e))
-for ext in ("eps","tiff","png"):
-    kw={"dpi":600,"pil_kwargs":{"compression":"tiff_lzw"}} if ext=="tiff" else ({"dpi":220} if ext=="png" else {})
-    fig.savefig(f"figures/fig1_architecture.{ext}",format=ext,bbox_inches="tight",pad_inches=0.05,**kw)
+plt.rcParams.update({"font.family": "Liberation Serif"})
+W = 6.3
+fig = plt.figure(figsize=(W, 7.4)); ax = fig.add_axes([0, 0, 1, 1]); ax.set_xlim(0, 100); ax.set_ylim(0, 124); ax.axis("off")
+LW = 1.0
+def frame(x, y, w, h): ax.add_patch(Rectangle((x, y), w, h, fc="white", ec="black", lw=LW))
+def box(x, y, w, h, head, body, hs=9, bs=8):
+    frame(x, y, w, h); cx = x + w/2
+    ax.text(cx, y + h - 2.2, head, ha="center", va="top", fontsize=hs, weight="bold")
+    ax.text(cx, y + h - 6.2, body, ha="center", va="top", fontsize=bs, linespacing=1.25)
+def title(y, t): ax.text(50, y, t, ha="center", va="top", fontsize=9, weight="bold")
+def arrow(p, q): ax.add_patch(FancyArrowPatch(p, q, arrowstyle="-|>", mutation_scale=10, color="black", lw=LW, shrinkA=0, shrinkB=0))
+frame(2, 103, 96, 20); title(121.2, "1. Data collection")
+box(5, 105, 43, 12.5, "MSR 2013", "210,116 Eclipse and Mozilla report titles\nfiled up to 2012", hs=8.5)
+box(52, 105, 43, 12.5, "BugsRepo + Bugzilla REST API", "71,607 Mozilla reports with descriptions\nfiled 2021–2024", hs=8.5)
+box(2, 84, 96, 14, "2. Pre-processing and deduplication", "Severity mapped to an ordinal scale: low < medium < high\nText lower-cased and normalised; exact duplicates removed before any split")
+arrow((50, 103), (50, 98))
+frame(2, 53, 96, 26); title(77.2, "3. Leak-free splitting")
+ax.text(50, 73.0, "Leakage assertions: no text shared across splits; no later report in training", ha="center", va="top", fontsize=8)
+box(4, 55, 29.5, 13.5, "Temporal split", "70 / 10 / 20 by filing time\nUsed by: all models", hs=8.5)
+box(35.25, 55, 29.5, 13.5, "Robustness splits", "Rolling origin (4 windows)\nLeave-one-product-out (8)\nUsed by: linear models", hs=8.5)
+box(66.5, 55, 29.5, 13.5, "Random-split contrast", "With and without duplicates\n3 seeds (RQ1)\nUsed by: linear models", hs=8.5)
+arrow((50, 84), (50, 79))
+frame(2, 27, 96, 21); title(46.2, "4. Model training (training set only)")
+box(5, 29, 43, 13, "Linear models", "TF-IDF word 1–2-grams + linear SVM\nNominal or ordinal; with or without class weights", hs=8.5)
+box(52, 29, 43, 13, "Transformer models", "Fine-tuned DistilRoBERTa\njoint_ord, nominal_sev, single_sev (3 seeds)", hs=8.5)
+arrow((50, 53), (50, 48))
+box(2, 15, 96, 8.5, "5. Threshold calibration", "Class offsets (nominal) or two cut-points (ordinal) tuned for Macro-F1 on the validation set")
+arrow((50, 27), (50, 23.5))
+box(2, 0.5, 96, 10.5, "6. Evaluation on the test set (scored once)", "Macro-F1, QWK, MAE, per-class recall; paired bootstrap, Wilcoxon and Holm correction  →  RQ1–RQ4")
+arrow((50, 15), (50, 11))
+fig.savefig("figures/fig1_architecture.png", dpi=600, bbox_inches="tight", pad_inches=0.05)
+fig.savefig("figures/fig1_architecture.eps", format="eps", bbox_inches="tight", pad_inches=0.05)
+fig.savefig("figures/fig1_architecture.tiff", dpi=600, bbox_inches="tight", pad_inches=0.05, pil_kwargs={"compression": "tiff_lzw"})
