@@ -1,6 +1,6 @@
 # Final Word layout for the EMSE manuscript, applied after export from the Claude Doc:
 # Times New Roman 10 pt, A4 with 2.5 cm margins, justified body text, automatic page numbers,
-# figures centred at the 119 mm column width, references with a hanging indent,
+# figures centred at the 119 mm column width, references flush left with no indent,
 # tables kept together, Fig. 1 as editable Word shapes.
 import sys, copy
 from docx import Document
@@ -77,7 +77,7 @@ def layout(path):
         if in_refs:
             keep_urls_whole(p)
             p.alignment = WD_ALIGN_PARAGRAPH.LEFT
-            pf = p.paragraph_format; pf.left_indent = Mm(5); pf.first_line_indent = Mm(-5); pf.space_after = Pt(3)
+            pf = p.paragraph_format; pf.left_indent = Mm(0); pf.first_line_indent = Mm(0); pf.space_after = Pt(4)
             continue
         p.alignment = WD_ALIGN_PARAGRAPH.JUSTIFY
     d.save(path)
