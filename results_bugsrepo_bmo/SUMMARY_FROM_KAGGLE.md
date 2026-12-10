@@ -30,7 +30,7 @@ from the run log; canonical values are the JSON files in that output.
 | ordinal-bal-cal | 0.620 [0.610, 0.629] | 0.669 [0.660, 0.679] | 0.231 | 0.777 | 0.611 |
 | ridge-bal-cal | 0.616 | 0.651 | 0.253 | 0.757 | 0.579 |
 | mlp-raw | 0.592 [0.584, 0.602] | 0.651 | 0.221 | - | - |
-| mlp-cal | 0.624 [0.615, 0.633] | 0.665 | 0.230 | - | - |
+| mlp-cal | 0.624 [0.615, 0.633] | 0.665 | 0.230 | 0.780 (from Kaggle output mlp/temporal.json) | - |
 
 Note the metric trade-off on this dataset: uncalibrated models have the best QWK/MAE/accuracy (they predict the two big
 classes well) but the worst Macro-F1 (they rarely predict "high"); calibration raises Macro-F1 by ~0.03-0.04 at a cost in
