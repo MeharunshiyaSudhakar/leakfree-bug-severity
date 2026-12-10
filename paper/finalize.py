@@ -24,6 +24,28 @@ def page_number_footer(section):
         else:
             t = OxmlElement("w:t"); t.text = text; run._r.append(t)
 
+def keep_urls_whole(p):
+    """Use Word non-breaking hyphens inside DOI/URL text so a link never splits at a hyphen."""
+    import re
+    for r in p.runs:
+        t = r._r.find(qn("w:t"))
+        if t is None or "http" not in (t.text or ""):
+            continue
+        text = t.text; parts = []; pos = 0
+        for m in re.finditer(r"https?://\S+", text):
+            parts.append(("t", text[pos:m.start()]))
+            for k, seg in enumerate(m.group(0).split("-")):
+                if k: parts.append(("h", None))
+                parts.append(("t", seg))
+            pos = m.end()
+        parts.append(("t", text[pos:]))
+        r._r.remove(t)
+        for kind, val in parts:
+            if kind == "h":
+                r._r.append(OxmlElement("w:noBreakHyphen"))
+            elif val:
+                e = OxmlElement("w:t"); e.set(qn("xml:space"), "preserve"); e.text = val; r._r.append(e)
+
 def layout(path):
     d = Document(path)
     for s in d.sections:
@@ -53,6 +75,7 @@ def layout(path):
         if not text:
             continue
         if in_refs:
+            keep_urls_whole(p)
             p.alignment = WD_ALIGN_PARAGRAPH.LEFT
             pf = p.paragraph_format; pf.left_indent = Mm(5); pf.first_line_indent = Mm(-5); pf.space_after = Pt(3)
             continue
