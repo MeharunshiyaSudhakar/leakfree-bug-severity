@@ -2,11 +2,16 @@
 
 **Meharunshiya S**¹ · **Mohamed Abyaz M**¹ · **Pravin K S**¹ · **P. A. Selvaraj**¹\*
 
-¹ Kongu Engineering College, Perundurai, Erode, Tamil Nadu, India
+¹ Department of Computer Science and Design, Kongu Engineering College, Perundurai, Erode, Tamil Nadu, India
 
-\* Corresponding author: P. A. Selvaraj, kpsraj2001@kongu.ac.in
+\* Corresponding author: Dr. P. A. Selvaraj, Associate Professor, Department of Computer Science and Design, Kongu Engineering College, kpsraj2001@kongu.ac.in
 
-E-mail addresses: Meharunshiya S, meharunshiyas26@gmail.com; Mohamed Abyaz M, abyaz916@gmail.com; Pravin K S, pravinsubakumarsamy@gmail.com; P. A. Selvaraj, kpsraj2001@kongu.ac.in
+**E-mail addresses and ORCID iDs**
+
+- Meharunshiya S: meharunshiyas26@gmail.com; ORCID https://orcid.org/0009-0008-0935-1049
+- Mohamed Abyaz M: abyaz916@gmail.com; ORCID https://orcid.org/0009-0008-8405-1900
+- Pravin K S: pravinsubakumarsamy@gmail.com; ORCID https://orcid.org/0009-0004-7383-7706
+- P. A. Selvaraj: kpsraj2001@kongu.ac.in
 
 ## Declarations
 
