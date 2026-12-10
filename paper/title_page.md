@@ -29,6 +29,6 @@
 
 **Code availability** All code is available in the same repository.
 
-**Use of AI tools** An AI assistant (Claude, Anthropic) was used to help draft and edit the manuscript text, as stated in the Declarations at the end of the manuscript. All reported numbers come from the authors' own run logs and result files. The authors reviewed and revised the final text and take full responsibility for the content.
+**Use of AI tools** An AI assistant (Claude, Anthropic) was used to help draft and edit the manuscript text, as described in Section 3.5 of the manuscript. All reported numbers come from the authors' own run logs and result files. The authors reviewed and revised the final text and take full responsibility for the content.
 
 **Author contributions** Meharunshiya S: Conceptualization, Methodology, Software, Investigation, Formal analysis, Writing – original draft. Mohamed Abyaz M: Data curation, Validation, Writing – review and editing. Pravin K S: Data curation, Validation, Writing – review and editing. P. A. Selvaraj: Supervision, Writing – review and editing. All authors read and approved the final manuscript.
