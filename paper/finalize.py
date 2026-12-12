@@ -76,6 +76,8 @@ def layout(path):
             continue
         if "ORCID" in text:
             keep_urls_whole(p)
+            p.alignment = WD_ALIGN_PARAGRAPH.LEFT
+            continue
         if in_refs:
             keep_urls_whole(p)
             p.alignment = WD_ALIGN_PARAGRAPH.LEFT
