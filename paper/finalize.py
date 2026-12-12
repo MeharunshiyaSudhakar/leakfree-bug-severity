@@ -29,10 +29,10 @@ def keep_urls_whole(p):
     import re
     for r in p.runs:
         t = r._r.find(qn("w:t"))
-        if t is None or "http" not in (t.text or ""):
+        if t is None or not re.search(r"http|\d{4}-\d{4}-\d{4}-\d{3}[\dX]", t.text or ""):
             continue
         text = t.text; parts = []; pos = 0
-        for m in re.finditer(r"https?://\S+", text):
+        for m in re.finditer(r"https?://\S+|\d{4}-\d{4}-\d{4}-\d{3}[\dX]", text):
             parts.append(("t", text[pos:m.start()]))
             for k, seg in enumerate(m.group(0).split("-")):
                 if k: parts.append(("h", None))
@@ -74,6 +74,8 @@ def layout(path):
             continue
         if not text:
             continue
+        if "ORCID" in text:
+            keep_urls_whole(p)
         if in_refs:
             keep_urls_whole(p)
             p.alignment = WD_ALIGN_PARAGRAPH.LEFT
