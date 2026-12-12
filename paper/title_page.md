@@ -11,7 +11,7 @@
 - Meharunshiya S: meharunshiyas26@gmail.com; ORCID https://orcid.org/0009-0008-0935-1049
 - Mohamed Abyaz M: abyaz916@gmail.com; ORCID https://orcid.org/0009-0008-8405-1900
 - Pravin K S: pravinsubakumarsamy@gmail.com; ORCID https://orcid.org/0009-0004-7383-7706
-- P. A. Selvaraj: kpsraj2001@kongu.ac.in
+- P. A. Selvaraj: kpsraj2001@kongu.ac.in; ORCID https://orcid.org/0000-0002-9096-289X
 
 ## Declarations
 
