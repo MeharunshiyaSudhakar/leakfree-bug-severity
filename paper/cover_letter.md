@@ -25,7 +25,7 @@ The main findings are:
 
 We believe the paper fits *Empirical Software Engineering* because it is a reproducible empirical study of evaluation practice. It proposes LeakFree-Sev, a leak-free evaluation framework that combines deduplication before splitting; temporal, rolling-origin and leave-one-product-out tests; a threshold-calibrated nominal and ordinal linear baseline; and paired significance tests on identical test rows. All code and results are available in a public repository, and the data will be deposited on Zenodo upon acceptance.
 
-This manuscript is original, has not been published elsewhere and is not under consideration by any other journal. All authors have approved the manuscript and agree with its submission. The authors declare no competing interests. The use of an AI assistant in drafting the text is described in Section 3.5 of the manuscript. Figures 2–4 were created with Matplotlib (Python) and are supplied as EPS and TIFF files; Fig. 1 is drawn with Microsoft Word shapes inside the manuscript file.
+This manuscript is original, has not been published elsewhere and is not under consideration by any other journal. All authors have approved the manuscript and agree with its submission. The authors declare no competing interests. The use of an AI assistant in drafting the text is described in Section 3.5 of the manuscript. Figures 3–6 were created with Matplotlib (Python) and are supplied as EPS and TIFF files; Figs. 1 and 2 are drawn with Microsoft Word shapes inside the manuscript file.
 
 Thank you for considering our work.
 

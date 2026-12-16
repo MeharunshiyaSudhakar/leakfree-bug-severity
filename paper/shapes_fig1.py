@@ -107,21 +107,24 @@ drawing = (f'<mc:AlternateContent><mc:Choice Requires="wpg"><w:drawing><wp:inlin
            f'<wp:cNvGraphicFramePr/><a:graphic><a:graphicData uri="http://schemas.microsoft.com/office/word/2010/wordprocessingGroup">'
            f'{group}</a:graphicData></a:graphic></wp:inline></w:drawing></mc:Choice></mc:AlternateContent>')
 
-NS = {"wps": "http://schemas.microsoft.com/office/word/2010/wordprocessingShape",
+NS = {"a": "http://schemas.openxmlformats.org/drawingml/2006/main",
+      "wp": "http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing",
+      "wps": "http://schemas.microsoft.com/office/word/2010/wordprocessingShape",
       "wpg": "http://schemas.microsoft.com/office/word/2010/wordprocessingGroup",
       "mc": "http://schemas.openxmlformats.org/markup-compatibility/2006",
       "w14": "http://schemas.microsoft.com/office/word/2010/wordml"}
 
-def apply(path):
+def apply(path, descr="Architecture of the proposed", drawing_xml=None, label="Fig. 1"):
+    drawing_xml = drawing_xml or drawing
     tmp = tempfile.mkdtemp()
     with zipfile.ZipFile(path) as z:
         names = z.namelist(); data = {n: z.read(n) for n in names}
     doc = data["word/document.xml"].decode("utf-8")
-    m = re.search(r'<w:drawing>(?:(?!</w:drawing>).)*?descr="Architecture of the proposed(?:(?!</w:drawing>).)*?</w:drawing>', doc, re.S)
+    m = re.search(r'<w:drawing>(?:(?!</w:drawing>).)*?descr="' + re.escape(descr) + r'(?:(?!</w:drawing>).)*?</w:drawing>', doc, re.S)
     if not m:
-        sys.exit("Fig. 1 picture not found (already converted?)")
+        sys.exit(label + " picture not found (already converted?)")
     rid = re.search(r'r:embed="([^"]+)"', m.group(0)).group(1)
-    doc = doc[:m.start()] + drawing + doc[m.end():]
+    doc = doc[:m.start()] + drawing_xml + doc[m.end():]
     root_end = doc.index(">", doc.index("<w:document"))
     root = doc[:root_end]
     add = "".join(f' xmlns:{p}="{u}"' for p, u in NS.items() if f'xmlns:{p}=' not in root)
@@ -150,7 +153,7 @@ def apply(path):
             if n in data:
                 z.writestr(n, data[n])
     shutil.move(out, path)
-    print("Fig. 1 converted to Word shapes:", len(shapes), "shapes")
+    print(label, "converted to Word shapes")
 
 if __name__ == "__main__":
     for p in sys.argv[1:]:

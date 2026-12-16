@@ -25,7 +25,7 @@ The main findings are:
 
 The paper fits the journal's focus on improving software development practice through empirical evidence. It proposes LeakFree-Sev, a leak-free evaluation framework that combines deduplication before splitting; temporal, rolling-origin and leave-one-product-out tests; a threshold-calibrated nominal and ordinal linear baseline; and paired significance tests on identical test rows. All code and results are available in a public repository.
 
-This manuscript is original, has not been published elsewhere and is not under consideration by any other journal. All authors have approved the manuscript and agree with its submission. The authors declare no competing interests. The use of an AI assistant in drafting the text is declared in the section before the reference list. Figure 1 was drawn with Microsoft Word shapes and Figures 2–4 with Matplotlib (Python).
+This manuscript is original, has not been published elsewhere and is not under consideration by any other journal. All authors have approved the manuscript and agree with its submission. The authors declare no competing interests. The use of an AI assistant in drafting the text is declared in the section before the reference list. Figures 1 and 2 were drawn with Microsoft Word shapes and Figures 3–6 with Matplotlib (Python).
 
 Thank you for considering our work.
 

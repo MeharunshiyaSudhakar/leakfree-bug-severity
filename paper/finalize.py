@@ -14,7 +14,8 @@ import shapes_fig1
 def page_number_footer(section):
     p = section.footer.paragraphs[0] if section.footer.paragraphs else section.footer.add_paragraph()
     p.alignment = WD_ALIGN_PARAGRAPH.CENTER
-    for r in list(p.runs): r._r.getparent().remove(r._r)
+    for child in list(p._p):
+        if child.tag != qn("w:pPr"): p._p.remove(child)  # drop any exported page counter
     run = p.add_run(); run.font.name = "Times New Roman"; run.font.size = Pt(10)
     for kind, text in (("begin", None), (None, " PAGE "), ("separate", None), (None, "1"), ("end", None)):
         if kind:
@@ -91,6 +92,8 @@ if __name__ == "__main__":
     text_only = "--text-only" in args
     for f in [a for a in args if not a.startswith("--")]:
         restyle(f); fix_tables(f)
-        if not text_only: shapes_fig1.apply(f)
+        if not text_only:
+            shapes_fig1.apply(f)
+            import shapes_method; shapes_method.apply(f)
         layout(f)
         print("finalized", f)
